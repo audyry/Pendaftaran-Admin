@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oprec Admin - Tim ThunderWing</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+    
+    /* Langit Background */
+    .sky-gradient {
+      background: linear-gradient(180deg, #0f4c81 0%, #3b82f6 50%, #93c5fd 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Animasi Awan */
+    .cloud {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.4);
+      z-index: 0;
+      animation: floatCloud linear infinite;
+    }
+    .cloud-1 { top: 10%; left: -10%; font-size: 5rem; animation-duration: 25s; }
+    .cloud-2 { top: 20%; left: -20%; font-size: 8rem; animation-duration: 35s; animation-delay: 5s; }
+    .cloud-3 { top: 60%; left: -15%; font-size: 6rem; animation-duration: 28s; animation-delay: 2s; }
+    .cloud-4 { top: 80%; left: -10%; font-size: 4rem; animation-duration: 40s; }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(120vw); }
+    }
+
+    /* Animasi Pesawat UAV */
+    .uav-plane {
+      position: absolute;
+      top: 15%;
+      left: -100px;
+      z-index: 1;
+      color: white;
+      font-size: 3rem;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+      animation: flyPass 15s linear infinite;
+    }
+
+    @keyframes flyPass {
+      0% { left: -100px; top: 30%; opacity: 0; }
+      10% { opacity: 1; }
+      100% { left: 110vw; top: 10%; opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+    /* Glass Effect Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .benefit-card {
+      transition: transform 0.2s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Step Connector */
+    .step-connector {
+        display: none;
+    }
+    @media (min-width: 768px) {
+        .step-connector {
+            display: block;
+            position: absolute;
+            top: 2rem;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+    }
+  </style>
+</head>
+<body class="sky-gradient flex items-center justify-center p-4 py-10">
+
+  <!-- Background Elements -->
+  <i class="fas fa-cloud cloud cloud-1"></i>
+  <i class="fas fa-cloud cloud cloud-2"></i>
+  <i class="fas fa-cloud cloud cloud-3"></i>
+  <i class="fas fa-cloud cloud cloud-4"></i>
+  <i class="fas fa-fighter-jet uav-plane"></i> <!-- Ikon UAV -->
+
+  <!-- Container Utama -->
+  <div class="glass-card w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden relative z-10">
+    
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-900 to-slate-800 text-white p-8 text-center relative overflow-hidden">
+      <!-- Texture overlay -->
+      <div class="absolute top-0 left-0 w-full h-full opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+      
+      <div class="relative z-10">
+        <div class="flex justify-center mb-3">
+           <i class="fas fa-paper-plane text-4xl text-blue-400 animate-bounce"></i>
+        </div>
+        <h1 class="text-3xl font-bold mb-1 tracking-wide uppercase">Tim ThunderWing</h1>
+        <p class="text-blue-200 text-sm font-semibold tracking-wider mb-2">DIVISI FIXED WING UAV - KRTI 2025-2026</p>
+        <div class="w-16 h-1 bg-blue-500 mx-auto rounded-full mb-3"></div>
+        <p class="text-gray-300 text-sm">Bergabunglah menjadi Admin dan dukung kami terbang lebih tinggi!</p>
+      </div>
+    </div>
+
+    <!-- Section Alur & Timeline (NEW) -->
+    <div class="px-8 pt-8 pb-2">
+        <!-- Banner Tanggal -->
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg shadow-sm mb-8 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center text-blue-900">
+                <i class="far fa-calendar-alt text-xl mr-3"></i>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-blue-500">Deadline Pendaftaran</p>
+                    <p class="font-bold">10 Desember 2025</p>
+                </div>
+            </div>
+            <div class="flex items-center text-gray-700">
+                <i class="fas fa-bullhorn text-xl mr-3 text-orange-500"></i>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Pengumuman</p>
+                    <p class="font-bold italic">To Be Announced (TBD)</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-center text-lg font-bold text-gray-700 mb-6 flex items-center justify-center">
+            <i class="fas fa-route text-blue-500 mr-2"></i> Alur Pendaftaran
+        </h3>
+
+        <div class="relative">
+            <!-- Garis Penghubung (Desktop) -->
+            <div class="step-connector"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
+                <!-- Step 1 -->
+                <div class="text-center group">
+                    <div class="w-12 h-12 bg-white border-2 border-blue-500 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300 font-bold text-lg">1</div>
+                    <h4 class="font-bold text-gray-800 text-sm">Isi Formulir</h4>
+                    <p class="text-xs text-gray-500 mt-1">Lengkapi data diri & upload berkas di bawah</p>
+                </div>
+
+                <!-- Step 2 -->
+                <a href="https://wa.me/6283869780959" target="_blank" class="text-center group block cursor-pointer">
+                    <div class="w-12 h-12 bg-white border-2 border-green-500 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md group-hover:bg-green-500 group-hover:text-white transition-colors duration-300 text-lg">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-sm underline decoration-green-500 decoration-2 underline-offset-4 group-hover:text-green-600">Konfirmasi WA</h4>
+                    <p class="text-xs text-gray-500 mt-1">Wajib chat ke CP setelah submit</p>
+                </a>
+
+                <!-- Step 3 -->
+                <div class="text-center group">
+                    <div class="w-12 h-12 bg-white border-2 border-purple-500 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md group-hover:bg-purple-500 group-hover:text-white transition-colors duration-300 text-lg">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-sm">Wawancara</h4>
+                    <p class="text-xs text-gray-500 mt-1">Sesi Offline (Waktu menyesuaikan)</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center group">
+                    <div class="w-12 h-12 bg-white border-2 border-orange-500 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300 text-lg">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-sm">Hasil Seleksi</h4>
+                    <p class="text-xs text-gray-500 mt-1">Tunggu pengumuman resmi</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-b border-gray-200 mt-8"></div>
+    </div>
+
+    <!-- Section Benefit -->
+    <div class="px-8 pt-6 pb-4">
+        <h3 class="text-center text-lg font-bold text-gray-700 mb-6 flex items-center justify-center">
+            <i class="fas fa-star text-yellow-500 mr-2"></i> Why Join Us? <i class="fas fa-star text-yellow-500 ml-2"></i>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Benefit 1 -->
+            <div class="benefit-card bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-start space-x-3">
+                <div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i class="fas fa-trophy"></i></div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-sm">Pengalaman KRTI</h4>
+                    <p class="text-xs text-gray-600 mt-1">Terlibat langsung dalam atmosfer Kontes Robot Terbang Indonesia.</p>
+                </div>
+            </div>
+            <!-- Benefit 2 -->
+            <div class="benefit-card bg-purple-50 border border-purple-100 p-4 rounded-xl flex items-start space-x-3">
+                <div class="bg-purple-100 p-2 rounded-lg text-purple-600"><i class="fas fa-network-wired"></i></div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-sm">Networking Luas</h4>
+                    <p class="text-xs text-gray-600 mt-1">Koneksi dengan expert, dosen, dan mahasiswa lintas fakultas.</p>
+                </div>
+            </div>
+            <!-- Benefit 3 -->
+            <div class="benefit-card bg-green-50 border border-green-100 p-4 rounded-xl flex items-start space-x-3">
+                <div class="bg-green-100 p-2 rounded-lg text-green-600"><i class="fas fa-certificate"></i></div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-sm">Sertifikat Resmi</h4>
+                    <p class="text-xs text-gray-600 mt-1">Mendapatkan sertifikat kepengurusan resmi tim riset.</p>
+                </div>
+            </div>
+            <!-- Benefit 4 -->
+            <div class="benefit-card bg-orange-50 border border-orange-100 p-4 rounded-xl flex items-start space-x-3">
+                <div class="bg-orange-100 p-2 rounded-lg text-orange-600"><i class="fas fa-rocket"></i></div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-sm">Skill Upgrade</h4>
+                    <p class="text-xs text-gray-600 mt-1">Asah softskill manajerial & hardskill administrasi modern.</p>
+                </div>
+            </div>
+        </div>
+        <div class="border-b border-gray-200 mt-8"></div>
+    </div>
+
+    <!-- Form -->
+    <form id="mainForm" class="p-8 space-y-6 pt-2" onsubmit="handleFormSubmit(event)">
+      
+      <!-- Section 1: Data Diri -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-semibold text-gray-700 pb-2 mb-4 flex items-center">
+          <i class="fas fa-user-astronaut mr-2 text-blue-600"></i> Data Pribadi
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Nama Lengkap -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+            <input type="text" name="nama" required placeholder="Sesuai KTM" 
+                   class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none">
+          </div>
+          
+          <!-- No WA -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
+            <div class="relative">
+              <span class="absolute left-3 top-3 text-gray-400 font-bold">+62</span>
+              <input type="number" name="wa" required placeholder="81234567890" 
+                     class="input-field w-full pl-12 pr-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Fakultas -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Fakultas</label>
+            <select name="fakultas" required class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none">
+              <option value="" disabled selected>Pilih Fakultas</option>
+              <option value="Fakultas Ekonomi & Bisnis">Fakultas Ekonomi & Bisnis</option>
+              <option value="Fakultas Teknik">Fakultas Teknik</option>
+              <option value="Fakultas Bahasa, Seni, dan Budaya">Fakultas Bahasa, Seni, dan Budaya</option>
+              <option value="Fakultas Psikologi">Fakultas Psikologi</option>
+              <option value="Fakultas Kedokteran">Fakultas Kedokteran</option>
+              <option value="Fakultas Ilmu Pendidikan">Fakultas Ilmu Pendidikan</option>
+              <option value="Fakultas Matematika dan Ilmu Pengetahuan">Fakultas Matematika dan Ilmu Pengetahuan</option>
+              <option value="Fakultas Ilmu Sosial dan Politik">Fakultas Ilmu Sosial dan Politik</option>
+              <option value="Fakultas Ilmu Keolahragaan dan Kesehatan">Fakultas Ilmu Keolahragaan dan Kesehatan</option>
+              <option value="Fakultas Hukum">Fakultas Hukum</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          
+          <!-- Prodi -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Program Studi</label>
+            <input type="text" name="prodi" required placeholder="Contoh: Teknik Mesin" 
+                   class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Kompetensi -->
+      <div class="space-y-4 pt-4">
+        <h3 class="text-lg font-semibold text-gray-700 border-b pb-2 mb-4 flex items-center">
+          <i class="fas fa-brain mr-2 text-purple-600"></i> Kompetensi & Pengalaman
+        </h3>
+
+        <!-- Hard Skill & Soft Skill -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Hard Skill</label>
+            <textarea name="hardSkill" rows="3" required placeholder="Contoh: Microsoft Office, Google Workspace, Desain Grafis..." 
+                      class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Soft Skill</label>
+            <textarea name="softSkill" rows="3" required placeholder="Contoh: Teliti, Manajemen Waktu, Komunikasi Tim..." 
+                      class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Pengalaman Organisasi -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Pengalaman Organisasi & Jabatan</label>
+          <textarea name="pengalaman" rows="4" required placeholder="Ceritakan pengalaman organisasi atau kepanitiaan terakhirmu dan jabatannya..." 
+                    class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-200 outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 3: Upload -->
+      <div class="space-y-4 pt-4">
+        <h3 class="text-lg font-semibold text-gray-700 border-b pb-2 mb-4 flex items-center">
+          <i class="fas fa-id-card mr-2 text-green-600"></i> Upload Dokumen
+        </h3>
+        
+        <!-- Custom Upload Area -->
+        <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 transition-colors relative">
+          <input type="file" id="ktmFile" accept=".jpg,.jpeg,.png,.pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="previewFile()">
+          
+          <div id="uploadPlaceholder">
+            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+            <p class="text-gray-600 font-medium">Klik atau tarik file KTM Digital/Scan di sini</p>
+            <p class="text-xs text-gray-400 mt-1">Format: JPG, PNG, PDF (Maks. 2MB)</p>
+          </div>
+
+          <!-- Preview Area -->
+          <div id="filePreview" class="hidden mt-4">
+            <div class="flex items-center justify-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-lg inline-block">
+              <i class="fas fa-file-alt"></i>
+              <span id="fileName" class="text-sm font-medium truncate max-w-xs">filename.jpg</span>
+              <button type="button" onclick="resetFile()" class="text-red-500 hover:text-red-700 ml-2 z-20 relative">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <p class="text-xs text-green-600 mt-2 font-semibold">File siap diupload!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-6">
+        <button type="submit" id="btnSubmit" class="w-full bg-gradient-to-r from-blue-900 to-slate-800 text-white font-bold py-4 rounded-xl hover:shadow-xl transform hover:scale-[1.02] transition-all shadow-lg flex justify-center items-center">
+          <span>KIRIM DATA</span>
+          <i class="fas fa-paper-plane ml-2"></i>
+        </button>
+      </div>
+
+      <p class="text-center text-xs text-gray-400 mt-4">
+        Data Anda aman & disimpan di server Google.<br>Tim ThunderWing menjamin kerahasiaan data.
+      </p>
+
+    </form>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    let fileBase64 = null;
+    let fileInfo = null;
+
+    // Fungsi Preview & Validasi File
+    function previewFile() {
+      const input = document.getElementById('ktmFile');
+      const file = input.files[0];
+      const placeholder = document.getElementById('uploadPlaceholder');
+      const preview = document.getElementById('filePreview');
+      const fileNameSpan = document.getElementById('fileName');
+
+      if (file) {
+        // Validasi Ukuran (2MB)
+        if (file.size > 2 * 1024 * 1024) {
+          Swal.fire({
+            icon: 'error',
+            title: 'File Terlalu Besar',
+            text: 'Maksimal ukuran file adalah 2MB.',
+            confirmButtonColor: '#1e3a8a'
+          });
+          input.value = ''; // Reset
+          return;
+        }
+
+        // Tampilkan Preview Nama
+        placeholder.classList.add('hidden');
+        preview.classList.remove('hidden');
+        fileNameSpan.textContent = file.name;
+
+        // Proses ke Base64
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          // Ambil hanya data base64 (buang header data:image/...)
+          fileBase64 = e.target.result.split(',')[1];
+          fileInfo = {
+            name: file.name,
+            mime: file.type
+          };
+        };
+        reader.readAsDataURL(file);
+
+      }
+    }
+
+    // Reset File Selection
+    function resetFile() {
+      document.getElementById('ktmFile').value = '';
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('filePreview').classList.add('hidden');
+      fileBase64 = null;
+      fileInfo = null;
+    }
+
+    // Handle Submit
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      // Validasi File Wajib
+      if (!fileBase64) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'KTM Belum Diupload',
+          text: 'Mohon upload bukti KTM/Identitas Anda.',
+          confirmButtonColor: '#1e3a8a'
+        });
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmit');
+      const originalText = btn.innerHTML;
+
+      // Ubah tombol jadi loading
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Mengirim Data...';
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+      // Ambil data form
+      const form = document.getElementById('mainForm');
+      const formData = {
+        nama: form.nama.value,
+        wa: form.wa.value,
+        fakultas: form.fakultas.value,
+        prodi: form.prodi.value,
+        hardSkill: form.hardSkill.value,
+        softSkill: form.softSkill.value,
+        pengalaman: form.pengalaman.value,
+        ktmData: fileBase64,
+        ktmName: fileInfo.name,
+        ktmMime: fileInfo.mime
+      };
+
+      // Kirim ke Google Apps Script
+      google.script.run
+        .withSuccessHandler(function(response) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+          btn.classList.remove('opacity-75', 'cursor-not-allowed');
+
+          if (response.status === 'success') {
+            Swal.fire({
+              icon: 'success',
+              title: 'Welcome Aboard!',
+              text: 'Data pendaftaran Anda berhasil dikirim ke Tim ThunderWing.',
+              confirmButtonColor: '#1e3a8a'
+            }).then(() => {
+              form.reset();
+              resetFile();
+            });
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Gagal',
+              text: response.message,
+              confirmButtonColor: '#d33'
+            });
+          }
+        })
+        .withFailureHandler(function(error) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+          Swal.fire({
+            icon: 'error',
+            title: 'Error Jaringan',
+            text: 'Gagal terhubung ke server Google.',
+            confirmButtonColor: '#d33'
+          });
+        })
+        .prosesPendaftaran(formData);
+    }
+  </script>
+</body>
+</html>
